@@ -1,5 +1,5 @@
 // Reemplaza google.script.run para que index.html funcione fuera de Apps Script
-const API_URL = "PEGA_AQUI_LA_URL_QUE_TERMINA_EN_/exec";
+const API_URL = "https://script.google.com/macros/s/AKfycby7O8oeISaHZkj1AP12FYopvHQTSSXZJOLfoJKjy1D2GOzD0LaGOHLf_2jSwN9WAB3Z/exec";
 
 (function () {
   function crearRunner(ok, error) {
