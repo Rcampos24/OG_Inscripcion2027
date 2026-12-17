@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <script src="conexion.js"></script>
+    //<base target="_top">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ficha de Inscripción - Old Green Rugby Club</title>
+    <style>
+      /* === BASE: MOBILE-FIRST (0px - 767px) === */
+      *, *::before, *::after {
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+        background-color: #f4f6f9;
+        color: #1f2937;
+        margin: 0;
+        padding: 12px;
+        line-height: 1.5;
+        -webkit-text-size-adjust: 100%;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 740px;
+        background: #ffffff;
+        margin: 0 auto;
+        padding: 20px 16px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      }
+
+      h2, h3 {
+        color: #1b4332;
+        margin-top: 0;
+        line-height: 1.25;
+      }
+
+      h3 {
+        font-size: 1.12rem;
+        margin-bottom: 14px;
+        padding-bottom: 6px;
+        border-bottom: 2px solid #e5e7eb;
+      }
+
+      h4 {
+        color: #1b4332;
+        margin: 0 0 8px 0;
+        font-size: 1rem;
+      }
+
+      /* Grilla adaptable: 1 columna en móvil */
+      .form-grid-2 {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      .form-group {
+        margin-bottom: 16px;
+      }
+
+      label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 6px;
+        color: #374151;
+        font-size: 0.94rem;
+      }
+
+      input[type="text"],
+      input[type="email"],
+      input[type="tel"],
+      input[type="date"],
+      select,
+      textarea {
+        width: 100%;
+        min-height: 44px; /* Estándar táctil accesible */
+        padding: 10px 12px;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        font-size: 16px; /* Evita auto-zoom en Safari iOS */
+        background-color: #ffffff;
+        color: #111827;
+        transition: border-color 0.2s, box-shadow 0.2s;
+      }
+
+      input:focus,
+      select:focus,
+      textarea:focus {
+        outline: none;
+        border-color: #2d6a4f;
+        box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.16);
+      }
+
+      input[type="checkbox"],
+      input[type="radio"] {
+        width: 20px;
+        height: 20px;
+        min-width: 20px;
+        accent-color: #1b4332;
+        cursor: pointer;
+      }
+
+      /* Encabezado */
+      .header-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+        margin-bottom: 22px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid #e5e7eb;
+        text-align: center;
+      }
+
+      .header-logo {
+        width: 72px;
+        height: auto;
+        object-fit: contain;
+        display: block;
+      }
+
+      .header-text h2 {
+        margin: 0;
+        font-size: 1.4rem;
+      }
+
+      .header-text p {
+        margin: 3px 0 0 0;
+        color: #4b5563;
+        font-size: 0.95rem;
+      }
+
+      .header-text .version-tag {
+        font-size: 0.8rem;
+        color: #6b7280;
+      }
+
+      /* Cajas informativas */
+      .price-box {
+        background-color: #e8f5e9;
+        border: 1px solid #c8e6c9;
+        padding: 16px;
+        border-radius: 8px;
+        margin-top: 12px;
+        text-align: center;
+        font-size: 1.1rem;
+        font-weight: bold;
+        color: #1b4332;
+        display: none;
+      }
+
+      .price-box h3 {
+        border-bottom: none;
+        padding-bottom: 0;
+        margin-bottom: 8px;
+        font-size: 1.05rem;
+      }
+
+      .reglamento-box {
+        background-color: #f8f9fa;
+        border: 1px solid #dee2e6;
+        padding: 14px;
+        border-radius: 8px;
+        max-height: 170px;
+        overflow-y: auto;
+        margin-bottom: 16px;
+        font-size: 0.88rem;
+        line-height: 1.55;
+      }
+
+      .seccion-pago {
+        margin: 20px 0 16px 0;
+        padding: 16px;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        background-color: #f9fafb;
+      }
+
+      .seccion-pago h3 {
+        color: #1f2937;
+        font-size: 1rem;
+        border-bottom: none;
+        padding-bottom: 0;
+        margin-bottom: 12px;
+      }
+
+      .radio-option {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 10px 12px;
+        margin-bottom: 10px;
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: normal;
+        font-size: 0.93rem;
+      }
+
+      .radio-option input[type="radio"] {
+        margin-top: 2px;
+      }
+
+      .detalle-pago-box {
+        padding: 12px 14px;
+        background-color: #e8f5e9;
+        border-left: 4px solid #2e7d32;
+        border-radius: 6px;
+        font-size: 0.9rem;
+        color: #1b5e20;
+        line-height: 1.55;
+      }
+
+      .aviso-arusa {
+        margin-bottom: 18px;
+        padding: 14px;
+        background-color: #fff8e1;
+        border-left: 4px solid #f59e0b;
+        border-radius: 6px;
+        font-size: 0.9rem;
+        color: #78350f;
+      }
+
+      .aviso-arusa p {
+        margin: 8px 0 6px 0;
+      }
+
+      .aviso-arusa ul {
+        margin: 0;
+        padding-left: 20px;
+      }
+
+      .padrino-box {
+        border: 1px solid #2d6a4f;
+        background-color: #f4fbf7;
+        padding: 16px;
+        border-radius: 8px;
+        margin: 20px 0;
+      }
+
+      .padrino-box label {
+        color: #1b4332;
+      }
+
+      .resumen-apadrinamiento-box {
+        margin-top: 10px;
+        padding: 10px 12px;
+        background-color: #ffffff;
+        border: 1px solid #bbf7d0;
+        border-radius: 6px;
+        font-size: 0.9rem;
+        color: #14532d;
+      }
+
+      .seccion-apoderado {
+        border-top: 1px solid #e5e7eb;
+        padding-top: 18px;
+        margin-top: 22px;
+      }
+
+      .seccion-apoderado h3 {
+        font-size: 1.05rem;
+        color: #2d6a4f;
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+
+      .legal-box {
+        background-color: #f8f9fa;
+        border: 1px solid #c3e6cb;
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 18px;
+        font-size: 0.87rem;
+        line-height: 1.55;
+        color: #212529;
+      }
+
+      .legal-box-arco {
+        margin-top: 20px;
+        font-size: 0.84rem;
+        background-color: #ffffff;
+        border: 1px solid #dee2e6;
+        padding: 15px;
+        border-radius: 8px;
+        line-height: 1.55;
+      }
+
+      .legal-box-arco a {
+        color: #1b4332;
+        word-break: break-word;
+      }
+
+      .firma-adulto-box {
+        margin-top: 16px;
+        padding-top: 16px;
+        border-top: 1px dashed #cbd5e1;
+      }
+
+      .firma-adulto-title {
+        font-size: 0.93rem;
+        color: #1b4332;
+        display: block;
+        margin-bottom: 12px;
+      }
+
+      .checkbox-card {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 12px;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        background-color: #fafafa;
+        font-size: 0.88rem;
+        font-weight: normal;
+        line-height: 1.5;
+        cursor: pointer;
+      }
+
+      .checkbox-card input[type="checkbox"] {
+        margin-top: 2px;
+      }
+
+      .checkbox-simple {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 10px 4px;
+        font-size: 0.93rem;
+        font-weight: normal;
+        cursor: pointer;
+      }
+
+      .checkbox-simple input[type="checkbox"] {
+        margin-top: 2px;
+      }
+
+      /* Botones */
+      .btn-download {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        min-height: 44px;
+        background-color: #0284c7;
+        color: #ffffff;
+        padding: 10px 16px;
+        text-decoration: none;
+        border-radius: 8px;
+        margin-bottom: 15px;
+        font-size: 0.95rem;
+        font-weight: 600;
+        text-align: center;
+        transition: background-color 0.2s;
+      }
+
+      .btn-download:hover {
+        background-color: #0369a1;
+      }
+
+      button {
+        background-color: #2d6a4f;
+        color: #ffffff;
+        border: none;
+        min-height: 48px;
+        padding: 12px 20px;
+        font-size: 1rem;
+        border-radius: 8px;
+        cursor: pointer;
+        width: 100%;
+        font-weight: 700;
+        transition: background-color 0.2s, transform 0.1s;
+      }
+
+      button:hover {
+        background-color: #1b4332;
+      }
+
+      button:active {
+        transform: scale(0.99);
+      }
+
+      button:disabled {
+        background-color: #a5d6a7;
+        cursor: not-allowed;
+      }
+
+      .btn-respaldo {
+        background-color: #0284c7;
+        margin-top: 14px;
+        max-width: 380px;
+      }
+
+      .btn-respaldo:hover {
+        background-color: #0369a1;
+      }
+
+      .divider-green {
+        margin: 24px 0;
+        border: 0;
+        border-top: 2px solid #2d6a4f;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      #mensajeStatus {
+        margin-top: 16px;
+        font-weight: bold;
+        text-align: center;
+        font-size: 0.95rem;
+      }
+
+      .error-field {
+        color: #dc2626;
+        font-size: 0.84rem;
+        margin-top: 5px;
+        display: block;
+        font-weight: 600;
+      }
+
+      .agradecimiento-card {
+        text-align: center;
+        padding: 32px 16px;
+      }
+
+      .agradecimiento-card img {
+        width: 90px;
+        height: auto;
+        margin-bottom: 16px;
+      }
+
+      .agradecimiento-card h2 {
+        color: #2d6a4f;
+        font-size: 1.6rem;
+        margin-bottom: 10px;
+      }
+
+      .agradecimiento-card p {
+        color: #374151;
+        font-size: 1.05rem;
+        line-height: 1.5;
+      }
+
+      /* === TABLET Y ESCRITORIO (768px en adelante) === */
+      @media (min-width: 768px) {
+        body {
+          padding: 28px 20px;
+        }
+
+        .container {
+          padding: 32px;
+        }
+
+        .header-container {
+          flex-direction: row;
+          text-align: left;
+          justify-content: flex-start;
+          gap: 18px;
+        }
+
+        .header-logo {
+          width: 84px;
+        }
+
+        .header-text {
+          text-align: left;
+        }
+
+        .header-text h2 {
+          font-size: 1.65rem;
+        }
+
+        /* Dos columnas para pares de campos relacionados */
+        .form-grid-2 {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 0 18px;
+        }
+
+        .btn-download {
+          display: inline-flex;
+          width: auto;
+        }
+
+        .agradecimiento-card h2 {
+          font-size: 1.85rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container" id="contenedorPrincipal">
+
+      <!-- ENCABEZADO -->
+      <div class="header-container" id="encabezadoForm">
+        <img src="https://lh3.googleusercontent.com/d/1TdayUZVjUsCR_GPSQ8OqRWx-2msjI1wp" alt="Logo Old Green Rugby Club" class="header-logo">
+        <div class="header-text">
+          <h2>Ficha de Inscripción 2027</h2>
+          <p>Old Green Rugby Club</p>
+          <p class="version-tag">Versión 1.6</p>
+        </div>
+      </div>
+
+      <!-- PASO 1: SELECCIÓN DE CATEGORÍA Y REGLAMENTO -->
+      <div id="paso1">
+        <h3>1. Selección de Categoría y Reglamento</h3>
+
+        <div class="form-group">
+          <label for="categoria">Seleccione su Categoría:</label>
+          <select id="categoria" onchange="mostrarValorTarifa()">
+            <option value="">-- Seleccione Categoría --</option>
+            <option value="M6 - M10">Escuelita M6 - M10</option>
+            <option value="M12">Escuelita M12</option>
+            <option value="M13 - M14">M13 - M14</option>
+            <option value="M16">M16</option>
+            <option value="M18">M18</option>
+            <option value="Femenina">Femenina</option>
+            <option value="Adulta">Adulta</option>
+          </select>
+        </div>
+
+        <div id="precioBox" class="price-box">
+          <h3>Aranceles 2027</h3>
+          <div>
+            Valor Mensualidad: <span id="valorMensualidad">$0</span>
+          </div>
+        </div>
+
+        <div id="seccionReglamento" class="hidden" style="margin-top: 22px;">
+          <h3>Reglamento Interno</h3>
+          <p style="font-size: 0.94rem; margin-top: 0;">Puedes descargar el reglamento en PDF para su revisión detallada:</p>
+
+          <a href="https://drive.google.com/file/d/1ZoDHsMFlJtQIc36a30VQf50EWslUuuFX/view?usp=sharing" target="_blank" class="btn-download" id="btnDescargarReglamento">
+            📄 Descargar Reglamento Interno (PDF)
+          </a>
+
+          <div class="reglamento-box">
+            <strong>Resumen del Reglamento:</strong><br>
+            1. El pago de la cuota mensual debe realizarse dentro de los primeros 5 días de cada mes.<br>
+            2. Respetar el código de conducta y fair play del club.<br>
+            3. Valores Temporada 2027.<br>
+            4. Importante: Se sugiere contar con seguro de accidente complementario al día.
+          </div>
+
+          <!-- SECCIÓN: FORMA DE PAGO -->
+          <div class="seccion-pago">
+            <h3>Forma de Pago</h3>
+
+            <label class="radio-option">
+              <input type="radio" name="formaPago" value="mensual" checked onchange="calcularPago()">
+              <span><strong>Pago Mensual</strong> (Sin descuento - <span id="textoTarifaMensual">$26.000</span> / mes)</span>
+            </label>
+
+            <label class="radio-option">
+              <input type="radio" name="formaPago" value="anual" onchange="calcularPago()">
+              <span><strong>Pago Año Completo</strong> (15% de descuento en mensualidades)</span>
+            </label>
+
+            <div id="detallePago" class="detalle-pago-box"></div>
+          </div>
+
+          <!-- AVISO LICENCIA ARUSA -->
+          <div class="aviso-arusa">
+            <strong>Importante:</strong> La licencia ARUSA se debe cancelar por separado a las mensualidades. Fecha de pago antes del inicio del Torneo.
+            <p>Valor licencias por confirmar (Pendiente por ARUSA, fecha aproximada de publicación marzo 2027):</p>
+            <ul>
+              <li><strong>Adultos:</strong> $30.000 + Seguro ARUSA (Obligatorio) $30.000.-</li>
+              <li><strong>Juveniles:</strong> $30.000</li>
+              <li><strong>Infantiles:</strong> $26.000</li>
+            </ul>
+          </div>
+
+          <div class="form-group">
+            <label class="checkbox-simple">
+              <input type="checkbox" id="aceptoReglamento">
+              <span>He leído y acepto los términos del Reglamento Interno.</span>
+            </label>
+          </div>
+
+          <button type="button" onclick="irAlPaso2()">Continuar con la Inscripción</button>
+        </div>
+      </div>
+
+      <!-- PASO 2: FORMULARIO DE DATOS -->
+      <form id="formInscripcion" class="hidden" novalidate>
+        <h3>2. Datos Personales del Jugador / Socio</h3>
+
+        <div class="form-group">
+          <label for="nombre">Nombre Completo del Jugador/Socio:</label>
+          <input type="text" id="nombre" name="nombre" autocomplete="name" required>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="rut">RUT del Jugador/Socio:</label>
+            <input type="text" id="rut" name="rut" placeholder="12.345.678-K" required>
+            <span id="rutError" class="error-field"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="fechaNacimiento">Fecha de Nacimiento:</label>
+            <input type="date" id="fechaNacimiento" name="fechaNacimiento" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Correo Electrónico:</label>
+          <input type="email" id="email" name="email" autocomplete="email" inputmode="email" required>
+        </div>
+
+        <!-- CAMPO APORTE PADRINO VOLUNTARIO + PLAZO -->
+        <div class="form-group padrino-box">
+          <label for="montoVoluntario">
+            Deseo apoyar de forma voluntaria como padrino a jugador menor de 17 años (anónimo), por el valor mensual de:
+          </label>
+          <select id="montoVoluntario" name="montoVoluntario" onchange="calcularPago()">
+            <option value="No Apoya">No deseo apoyar por el momento</option>
+            <option value="$2.000">$2.000</option>
+            <option value="$5.000">$5.000</option>
+            <option value="$10.000">$10.000</option>
+            <option value="Valor licencia completa">Valor licencia completa</option>
+          </select>
+
+          <div id="bloquePlazoApadrinamiento" class="hidden" style="margin-top: 14px;">
+            <label for="plazoApadrinamiento">Plazo del aporte de apadrinamiento:</label>
+            <select id="plazoApadrinamiento" name="plazoApadrinamiento" onchange="calcularPago()">
+              <option value="1 mes">1 mes</option>
+              <option value="3 meses">3 meses</option>
+              <option value="6 meses">6 meses</option>
+              <option value="Año completo">Año completo</option>
+            </select>
+          </div>
+
+          <div id="resumenApadrinamiento" class="resumen-apadrinamiento-box"></div>
+        </div>
+
+        <h3>Información Médica</h3>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="salud">Sistema de Salud (Isapre/Fonasa):</label>
+            <input type="text" id="salud" name="salud" required>
+          </div>
+
+          <div class="form-group">
+            <label for="seguro">Seguro Médico / Deporte (Nombre o "No posee"):</label>
+            <input type="text" id="seguro" name="seguro" required>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="enfermedad">Enfermedades Preexistentes:</label>
+            <input type="text" id="enfermedad" name="enfermedad" placeholder="O indicar 'Ninguna'">
+          </div>
+
+          <div class="form-group">
+            <label for="alergia">Alergias:</label>
+            <input type="text" id="alergia" name="alergia" placeholder="O indicar 'Ninguna'">
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="medicamentos">Medicamentos de uso diario:</label>
+            <input type="text" id="medicamentos" name="medicamentos" placeholder="O indicar 'Ninguno'">
+          </div>
+
+          <div class="form-group">
+            <label for="lesion">Lesiones recientes o de cuidado:</label>
+            <input type="text" id="lesion" name="lesion" placeholder="O indicar 'Ninguna'">
+          </div>
+        </div>
+
+        <!-- DATOS APODERADO / TUTOR LEGAL -->
+        <div id="seccionApoderado" class="seccion-apoderado">
+          <h3>Datos del Apoderado (Emergencia) / Tutor Legal (Requerido para menores de 18 años)</h3>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="nombreApoderado">Nombre completo del Apoderado / Tutor Legal:</label>
+              <input type="text" id="nombreApoderado" name="nombreApoderado" placeholder="Nombre del apoderado o contacto emergencia">
+            </div>
+
+            <div class="form-group">
+              <label for="telefonoEmergencia">Teléfono de Contacto (Emergencia):</label>
+              <input type="tel" id="telefonoEmergencia" name="telefonoEmergencia" placeholder="+56 9 1234 5678" inputmode="tel" autocomplete="tel" required>
+              <span id="telefonoEmergenciaError" class="error-field"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECCIÓN CONSENTIMIENTO DE DATOS PERSONALES -->
+        <hr class="divider-green">
+
+        <h3>Consentimiento y Protección de Datos Personales</h3>
+
+        <div class="legal-box">
+          <strong>Old Green Rugby Club</strong><br>
+          En cumplimiento de la Ley N° 19.628 sobre Protección de la Vida Privada y sus modificaciones bajo la Ley N° 21.719, le informamos que los datos solicitados en este formulario son necesarios para gestionar su incorporación, participación y permanencia en las actividades deportivas, sociales y competitivas de nuestra institución.<br><br>
+          <strong>Responsable del Tratamiento:</strong> Old Green Rugby Club.<br>
+          <strong>Finalidades Principales:</strong> Gestión de registros de socios y jugadores, control de asistencia, administración de cuotas sociales, coordinación de entrenamientos o partidos oficiales, e inscripción ante ligas, federaciones y coberturas de seguros médicos.
+        </div>
+
+        <h4>Declaración de Consentimiento Expreso</h4>
+        <p style="font-size: 0.88rem; color: #4b5563; margin-top: 0;">Por favor, marque activamente las casillas para otorgar su autorización:</p>
+
+        <!-- 1. GESTIÓN DEPORTIVA (OBLIGATORIA) -->
+        <div class="form-group">
+          <label class="checkbox-card">
+            <input type="checkbox" id="consentimientoDeportivo" required>
+            <span>
+              <strong>[OBLIGATORIO] Gestión Deportiva, Competitiva y de Salud:</strong><br>
+              Autorizo expresamente a Old Green Rugby Club a tratar mis datos personales básicos (nombre, RUT, datos de contacto) y mis datos de salud (antecedentes médicos, alergias, registro de lesiones y estado físico) con el fin exclusivo de resguardar mi integridad física en el ámbito deportivo, gestionar asistencia médica de urgencia, tramitar seguros contra accidentes y procesar mis fichajes reglamentarios ante las ligas y federaciones competentes.
+            </span>
+          </label>
+        </div>
+
+        <!-- 2. DIFUSIÓN E IMAGEN (OPCIONAL) -->
+        <div class="form-group">
+          <label class="checkbox-card">
+            <input type="checkbox" id="consentimientoImagen" name="consentimientoImagen">
+            <span>
+              <strong>[OPCIONAL] Difusión Institucional, Imagen y Redes Sociales:</strong><br>
+              Autorizo al club a fijar, reproducir, editar y publicar mi imagen (fotografías, videos o transmisiones en streaming) capturada legítimamente durante partidos, entrenamientos y eventos sociales del club, con fines estrictamente informativos, institucionales o de difusión en las redes sociales y el sitio web oficial de Old Green Rugby Club.
+            </span>
+          </label>
+        </div>
+
+        <!-- 3. COMUNICACIONES COMERCIALES (OPCIONAL) -->
+        <div class="form-group">
+          <label class="checkbox-card">
+            <input type="checkbox" id="consentimientoComercial" name="consentimientoComercial">
+            <span>
+              <strong>[OPCIONAL] Comunicaciones Comerciales, Beneficios y Auspicios:</strong><br>
+              Autorizo el envío de comunicaciones informativas, beneficios de membresía, convenios o promociones exclusivas provenientes directamente de los patrocinadores, auspiciadores o colaboradores oficiales del club a mis canales de contacto registrados.
+            </span>
+          </label>
+        </div>
+
+        <!-- DERECHOS ARCO+ Y AVISO MENORES CON FIRMA DEL ADULTO -->
+        <div class="legal-box-arco">
+          <strong>Derechos del Titular (Derechos ARCO+):</strong><br>
+          Usted puede ejercer en cualquier momento sus derechos de acceso, rectificación, supresión (cancelación), oposición o portabilidad de sus datos. Para revocar cualquiera de los consentimientos opcionales o solicitar la actualización o eliminación de sus registros, puede enviar una solicitud por escrito adjuntando una copia de su cédula de identidad al correo electrónico oficial: <a href="mailto:contacto@oldgreenrugbyclub.cl">contacto@oldgreenrugbyclub.cl</a>.<br><br>
+
+          <em>(Si el jugador es menor de 18 años, este documento debe ser completado y enviado obligatoriamente bajo la supervisión de su padre, madre o tutor legal).</em>
+
+          <!-- FIRMA DEL ADULTO RESPONSABLE -->
+          <div class="firma-adulto-box">
+            <strong class="firma-adulto-title">
+              Firma y Datos del Adulto Responsable / Apoderado:
+            </strong>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="nombreFirmaAdulto">
+                  Nombre Completo del Adulto Responsable / Tutor Legal:
+                </label>
+                <input type="text" id="nombreFirmaAdulto" name="nombreFirmaAdulto" placeholder="Nombre y Apellido del adulto que completa">
+              </div>
+
+              <div class="form-group" style="margin-bottom: 0;">
+                <label for="rutFirmaAdulto">
+                  RUT del Adulto Responsable / Tutor Legal:
+                </label>
+                <input type="text" id="rutFirmaAdulto" name="rutFirmaAdulto" placeholder="12.345.678-K">
+                <span id="rutFirmaAdultoError" class="error-field"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DECLARACIÓN FIDEDIGNA (OBLIGATORIA) -->
+        <div class="form-group" style="margin-top: 16px;">
+          <label class="checkbox-simple">
+            <input type="checkbox" id="autorizacion" name="autorizacion" required>
+            <span>Declaro que toda la información entregada en este formulario es fidedigna y actualizada.</span>
+          </label>
+        </div>
+
+        <button type="submit" id="btnGuardar">Enviar Inscripción</button>
+      </form>
+
+      <div id="mensajeStatus"></div>
+
+      <!-- PANTALLA DE AGRADECIMIENTO + DESCARGA DE RESPALDO -->
+      <div id="pantallaAgradecimiento" class="hidden agradecimiento-card">
+        <img src="https://drive.google.com/thumbnail?id=1TdayUZVjUsCR_GPSQ8OqRWx-2msjI1wp&sz=w100" alt="Logo Old Green Rugby Club">
+        <h2>¡Muchas gracias por inscribirte!</h2>
+        <p>Tu registro en <strong>Old Green Rugby Club</strong> ha sido procesado exitosamente.</p>
+        <button type="button" id="btnDescargarResumenFinal" class="btn-respaldo" onclick="descargarResumenFinal()">
+          📥 Descargar Resumen y Acuerdos (.TXT)
+        </button>
+      </div>
+
+    </div>
+
+    <script>
+      const TARIFAS_RESPALDO = {
+        "M6 - M10": { mensualidad: "$26.000" },
+        "M12": { mensualidad: "$26.000" },
+        "M13 - M14": { mensualidad: "$29.000" },
+        "M16": { mensualidad: "$30.000" },
+        "M18": { mensualidad: "$30.000" },
+        "Femenina": { mensualidad: "$32.000" },
+        "Adulta": { mensualidad: "$38.000" }
+      };
+
+      const MONTO_LICENCIA_APADRINAMIENTO = 30000;
+
+      const formatoCLP = new Intl.NumberFormat('es-CL', {
+        style: 'currency',
+        currency: 'CLP',
+        maximumFractionDigits: 0
+      });
+
+      let TARIFAS = Object.assign({}, TARIFAS_RESPALDO);
+      let leyoReglamento = false;
+      let rutUnicoValido = true;
+      let textoResumenFinal = "";
+
+      window.addEventListener('DOMContentLoaded', function() {
+        calcularPago();
+        const elPlazo = document.getElementById('plazoApadrinamiento');
+        if (elPlazo) {
+          elPlazo.addEventListener('change', calcularPago);
+        }
+
+        if (typeof google !== 'undefined' && google.script && google.script.run) {
+          google.script.run
+            .withSuccessHandler(function(data) {
+              if (data && typeof data === 'object' && Object.keys(data).length > 0) {
+                TARIFAS = data;
+                if (document.getElementById('categoria').value) {
+                  mostrarValorTarifa();
+                } else {
+                  calcularPago();
+                }
+              }
+            })
+            .withFailureHandler(function(err) {
+              console.warn('Usando tarifas locales de respaldo:', err);
+            })
+            .obtenerTarifas2027();
+        }
+      });
+
+      document.getElementById('btnDescargarReglamento').addEventListener('click', function() {
+        leyoReglamento = true;
+      });
+
+      function formatearRutInput(e) {
+        let value = e.target.value.replace(/[^0-9kK]/g, '');
+        if (value.length > 1) {
+          let cuerpo = value.slice(0, -1);
+          let dv = value.slice(-1).toUpperCase();
+          cuerpo = cuerpo.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+          e.target.value = `${cuerpo}-${dv}`;
+        } else {
+          e.target.value = value.toUpperCase();
+        }
+      }
+
+      // 1. Eventos RUT Jugador
+      document.getElementById('rut').addEventListener('input', function(e) {
+        document.getElementById('rutError').textContent = '';
+        rutUnicoValido = true;
+        formatearRutInput(e);
+      });
+
+      document.getElementById('rut').addEventListener('blur', function(e) {
+        const rutInput = e.target.value;
+        const rutError = document.getElementById('rutError');
+
+        if (!rutInput) return;
+
+        if (!validarRutChileno(rutInput)) {
+          rutError.textContent = 'El RUT del jugador ingresado no es válido.';
+          return;
+        }
+
+        if (typeof google !== 'undefined' && google.script && google.script.run) {
+          google.script.run
+            .withSuccessHandler(function(existe) {
+              if (existe) {
+                rutError.textContent = 'Este RUT ya se encuentra registrado en el club.';
+                rutUnicoValido = false;
+              } else {
+                rutError.textContent = '';
+                rutUnicoValido = true;
+              }
+            })
+            .verificarRutExistente(rutInput);
+        }
+      });
+
+      // 2. Eventos RUT Firma Adulto Responsable
+      document.getElementById('rutFirmaAdulto').addEventListener('input', function(e) {
+        document.getElementById('rutFirmaAdultoError').textContent = '';
+        formatearRutInput(e);
+      });
+
+      document.getElementById('rutFirmaAdulto').addEventListener('blur', function(e) {
+        const rutInput = e.target.value;
+        const rutError = document.getElementById('rutFirmaAdultoError');
+        if (rutInput && !validarRutChileno(rutInput)) {
+          rutError.textContent = 'El RUT del adulto responsable no es válido.';
+        } else {
+          rutError.textContent = '';
+        }
+      });
+
+      function obtenerMensualidadNumerica() {
+        const cat = document.getElementById('categoria').value;
+        const fuente = (TARIFAS && TARIFAS[cat]) || TARIFAS_RESPALDO[cat];
+        if (fuente && fuente.mensualidad) {
+          const limpio = String(fuente.mensualidad).replace(/[^0-9]/g, '');
+          const numero = parseInt(limpio, 10);
+          if (!isNaN(numero) && numero > 0) return numero;
+        }
+        return 26000;
+      }
+
+      function obtenerMontoMensualApadrinamiento(opcion) {
+        if (!opcion || opcion === 'No Apoya') return 0;
+        if (opcion === 'Valor licencia completa') return MONTO_LICENCIA_APADRINAMIENTO;
+        const limpio = String(opcion).replace(/[^0-9]/g, '');
+        const num = parseInt(limpio, 10);
+        return isNaN(num) ? 0 : num;
+      }
+
+      function normalizarPlazoApadrinamiento(plazoRaw) {
+        const texto = String(plazoRaw || '').trim().toLowerCase();
+        if (texto === '1 mes' || texto === '1' || texto === 'mensual') {
+          return { etiqueta: '1 mes', meses: 1 };
+        }
+        if (texto === '3 meses' || texto === '3' || texto === 'trimestral') {
+          return { etiqueta: '3 meses', meses: 3 };
+        }
+        if (texto === '6 meses' || texto === '6' || texto === 'semestral') {
+          return { etiqueta: '6 meses', meses: 6 };
+        }
+        if (texto === 'año completo' || texto === 'ano completo' || texto === '12 meses' || texto === '12' || texto === 'anual') {
+          return { etiqueta: 'Año completo', meses: 12 };
+        }
+        return { etiqueta: '1 mes', meses: 1 };
+      }
+
+      function obtenerMesesPorPlazo(plazo) {
+        return normalizarPlazoApadrinamiento(plazo).meses;
+      }
+
+      function calcularResumenFinanciero() {
+        const mensualidadBase = obtenerMensualidadNumerica();
+        const descuento = 0.15;
+
+        const periodoContable = "Enero 2027 - Diciembre 2027";
+        const mesesACobrar = 12;
+
+        const radioSeleccionado = document.querySelector('input[name="formaPago"]:checked');
+        const opcionPago = radioSeleccionado ? radioSeleccionado.value : 'mensual';
+        const esAnioCompleto = opcionPago === 'anual';
+
+        const mensualidadConDescuento = Math.round(mensualidadBase * (1 - descuento));
+        const totalAnualConDescuento = mensualidadConDescuento * mesesACobrar;
+        const cuotaBaseSeleccionada = esAnioCompleto ? totalAnualConDescuento : mensualidadBase;
+
+        const selectPadrino = document.getElementById('montoVoluntario');
+        const selectPlazo = document.getElementById('plazoApadrinamiento');
+
+        const opcionApad = selectPadrino ? selectPadrino.value : 'No Apoya';
+        const tieneApadrinamiento = Boolean(opcionApad && opcionApad !== 'No Apoya');
+        const infoPlazo = normalizarPlazoApadrinamiento(selectPlazo ? selectPlazo.value : '1 mes');
+        const plazoApad = tieneApadrinamiento ? infoPlazo.etiqueta : '';
+        const mesesApad = tieneApadrinamiento ? infoPlazo.meses : 0;
+        const montoMensualApad = tieneApadrinamiento ? obtenerMontoMensualApadrinamiento(opcionApad) : 0;
+        const totalApadrinamiento = montoMensualApad * mesesApad;
+
+        const totalGeneral = cuotaBaseSeleccionada + totalApadrinamiento;
+
+        return {
+          periodoContable,
+          mesesACobrar,
+          opcionPago,
+          esAnioCompleto,
+          mensualidadBase,
+          mensualidadConDescuento,
+          totalAnualConDescuento,
+          cuotaBaseSeleccionada,
+          opcionApad,
+          tieneApadrinamiento,
+          plazoApad,
+          mesesApad,
+          montoMensualApad,
+          totalApadrinamiento,
+          totalGeneral
+        };
+      }
+
+      function calcularPago() {
+        const calc = calcularResumenFinanciero();
+        const contenedorDetalle = document.getElementById('detallePago');
+        const textoTarifaMensual = document.getElementById('textoTarifaMensual');
+        const bloquePlazo = document.getElementById('bloquePlazoApadrinamiento');
+        const resumenApadEl = document.getElementById('resumenApadrinamiento');
+
+        if (textoTarifaMensual) {
+          textoTarifaMensual.textContent = formatoCLP.format(calc.mensualidadBase);
+        }
+
+        if (bloquePlazo) {
+          if (calc.tieneApadrinamiento) {
+            bloquePlazo.classList.remove('hidden');
+          } else {
+            bloquePlazo.classList.add('hidden');
+          }
+        }
+
+        if (resumenApadEl) {
+          if (!calc.tieneApadrinamiento) {
+            resumenApadEl.innerHTML = 'Apadrinamiento: <strong>No seleccionado</strong>';
+          } else {
+            resumenApadEl.innerHTML = `
+              Apadrinamiento seleccionado: <strong>${calc.opcionApad}</strong> (${formatoCLP.format(calc.montoMensualApad)}/mes)<br>
+              Plazo del aporte: <strong>${calc.plazoApad}</strong> (${calc.mesesApad} ${calc.mesesApad === 1 ? 'mes' : 'meses'})<br>
+              Total aporte apadrinamiento: <strong>${formatoCLP.format(calc.totalApadrinamiento)}</strong>
+            `;
+          }
+        }
+
+        if (!contenedorDetalle) return;
+
+        if (!calc.esAnioCompleto) {
+          let htmlMensual = `
+            <strong>Resumen Pago Mensual:</strong><br>
+            • Período contable: <strong>${calc.periodoContable}</strong><br>
+            • Valor Mensualidad: ${formatoCLP.format(calc.mensualidadBase)}<br>
+            • <strong>Total cuota mensual: ${formatoCLP.format(calc.mensualidadBase)}</strong>
+          `;
+          if (calc.tieneApadrinamiento) {
+            htmlMensual += `<br>• Apadrinamiento (${calc.plazoApad}): <strong>${formatoCLP.format(calc.totalApadrinamiento)}</strong>`;
+            htmlMensual += `<br>• <strong>Total a pagar: ${formatoCLP.format(calc.totalGeneral)}</strong>`;
+          }
+          contenedorDetalle.innerHTML = htmlMensual;
+        } else {
+          let htmlAnual = `
+            <strong>Resumen Pago Año Completo (15% Dcto.):</strong><br>
+            • Período contable: <strong>${calc.periodoContable}</strong> (${calc.mesesACobrar} meses)<br>
+            • Valor mensualidad con 15% dcto.: <strong>${formatoCLP.format(calc.mensualidadConDescuento)}</strong> (antes ${formatoCLP.format(calc.mensualidadBase)})<br>
+            • <strong>Total Año Completo a pagar: ${formatoCLP.format(calc.totalAnualConDescuento)}</strong>
+          `;
+          if (calc.tieneApadrinamiento) {
+            htmlAnual += `<br>• Apadrinamiento (${calc.plazoApad}): <strong>${formatoCLP.format(calc.totalApadrinamiento)}</strong>`;
+            htmlAnual += `<br>• <strong>Total a pagar: ${formatoCLP.format(calc.totalGeneral)}</strong>`;
+          }
+          contenedorDetalle.innerHTML = htmlAnual;
+        }
+      }
+
+      function mostrarValorTarifa() {
+        const cat = document.getElementById('categoria').value;
+        const precioBox = document.getElementById('precioBox');
+        const valorSpan = document.getElementById('valorMensualidad');
+        const seccionReglamento = document.getElementById('seccionReglamento');
+
+        if (!cat) {
+          precioBox.style.display = 'none';
+          seccionReglamento.classList.add('hidden');
+          return;
+        }
+
+        const tarifaObj = (TARIFAS && TARIFAS[cat]) || TARIFAS_RESPALDO[cat] || { mensualidad: "$26.000" };
+        valorSpan.textContent = tarifaObj.mensualidad;
+        precioBox.style.display = 'block';
+        seccionReglamento.classList.remove('hidden');
+        calcularPago();
+      }
+
+      function irAlPaso2() {
+        const acepto = document.getElementById('aceptoReglamento').checked;
+        if (!acepto) {
+          alert('Debes aceptar las condiciones del reglamento interno para continuar.');
+          return;
+        }
+
+        document.getElementById('paso1').classList.add('hidden');
+        document.getElementById('formInscripcion').classList.remove('hidden');
+        calcularPago();
+        window.scrollTo(0, 0);
+      }
+
+      function validarRutChileno(rut) {
+        if (!rut) return false;
+        let valor = rut.replace(/\./g, '').replace(/-/g, '').trim().toUpperCase();
+
+        if (valor.length < 8) return false;
+
+        let cuerpo = valor.slice(0, -1);
+        let dv = valor.slice(-1);
+
+        if (!/^[0-9]+$/.test(cuerpo)) return false;
+
+        let suma = 0;
+        let multiplo = 2;
+
+        for (let i = cuerpo.length - 1; i >= 0; i--) {
+          suma += parseInt(cuerpo.charAt(i)) * multiplo;
+          multiplo = multiplo < 7 ? multiplo + 1 : 2;
+        }
+
+        let dvEsperado = 11 - (suma % 11);
+        dvEsperado = dvEsperado === 11 ? '0' : dvEsperado === 10 ? 'K' : dvEsperado.toString();
+
+        return dv === dvEsperado;
+      }
+
+      function construirResumenParaDescarga(datos, calc, respuestaServidor) {
+        const totalApad = (respuestaServidor && typeof respuestaServidor.totalApadrinamiento === 'number')
+          ? respuestaServidor.totalApadrinamiento
+          : calc.totalApadrinamiento;
+
+        const lineas = [
+          "==========================================================",
+          "RESPALDO DE INSCRIPCIÓN - OLD GREEN RUGBY CLUB (2027)",
+          "==========================================================",
+          "Fecha de emisión: " + new Date().toLocaleString("es-CL"),
+          respuestaServidor && respuestaServidor.id ? "N° de Registro: " + respuestaServidor.id : null,
+          "",
+          "--- 1. CATEGORÍA Y MODALIDAD DE PAGO ---",
+          "Categoría: " + (datos.categoria || "-"),
+          "Período contable: " + calc.periodoContable,
+          "Mensualidad base: " + formatoCLP.format(calc.mensualidadBase),
+          "Modalidad de pago: " + (calc.esAnioCompleto ? "Pago Año Completo (15% descuento)" : "Pago Mensual"),
+          calc.esAnioCompleto
+            ? "Total Año Completo (con descuento): " + formatoCLP.format(calc.totalAnualConDescuento)
+            : null,
+          "",
+          "--- 2. APADRINAMIENTO ---",
+          "Opción apadrinamiento: " + (calc.tieneApadrinamiento ? datos.montoVoluntario : "No Apoya"),
+          calc.tieneApadrinamiento ? "Plazo del aporte: " + calc.plazoApad + " (" + calc.mesesApad + " meses)" : null,
+          calc.tieneApadrinamiento ? "Total aporte apadrinamiento: " + formatoCLP.format(totalApad) : null,
+          "",
+          "--- 3. DATOS DEL JUGADOR / SOCIO ---",
+          "Nombre completo: " + (datos.nombre || "-"),
+          "RUT: " + (datos.rut || "-"),
+          "Fecha de nacimiento: " + (datos.fechaNacimiento || "-"),
+          "Correo electrónico: " + (datos.email || "-"),
+          "",
+          "--- 4. INFORMACIÓN MÉDICA ---",
+          "Sistema de salud: " + (datos.salud || "-"),
+          "Seguro médico / deporte: " + (datos.seguro || "-"),
+          "Enfermedades preexistentes: " + (datos.enfermedad || "Ninguna"),
+          "Alergias: " + (datos.alergia || "Ninguna"),
+          "Medicamentos diarios: " + (datos.medicamentos || "Ninguno"),
+          "Lesiones recientes/cuidado: " + (datos.lesion || "Ninguna"),
+          "",
+          "--- 5. APODERADO / ADULTO RESPONSABLE ---",
+          "Nombre apoderado / emergencia: " + (datos.nombreApoderado || "-"),
+          "Teléfono de emergencia: " + (datos.telefonoEmergencia || "-"),
+          "Adulto responsable / firma: " + (datos.nombreFirmaAdulto || "-"),
+          "RUT adulto responsable: " + (datos.rutFirmaAdulto || "-"),
+          "",
+          "--- 6. ACUERDOS Y CONSENTIMIENTOS REGISTRADOS ---",
+          "- Reglamento Interno aceptado: " + (datos.aceptoReglamentoGuardado ? "SÍ" : "NO"),
+          "- [OBLIGATORIO] Gestión Deportiva y Salud: " + datos.consentimientoDeportivo,
+          "- [OPCIONAL] Difusión Institucional e Imagen: " + datos.consentimientoImagen,
+          "- [OPCIONAL] Comunicaciones Comerciales y Auspicios: " + datos.consentimientoComercial,
+          "- Declaración de información fidedigna: " + datos.autorizacion,
+          "=========================================================="
+        ];
+
+        return lineas.filter(function (item) { return item !== null; }).join("\n");
+      }
+
+      function descargarResumenFinal() {
+        if (!textoResumenFinal) {
+          alert("No hay un resumen generado para descargar.");
+          return;
+        }
+        const blob = new Blob([textoResumenFinal], { type: "text/plain;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "respaldo-inscripcion-old-green-2027.txt";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      // Envío del Formulario
+      document.getElementById('formInscripcion').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const rutInput = document.getElementById('rut').value.trim();
+        const rutFirmaAdultoInput = document.getElementById('rutFirmaAdulto').value.trim();
+        const nombreFirmaAdultoInput = document.getElementById('nombreFirmaAdulto').value.trim();
+
+        const mensaje = document.getElementById('mensajeStatus');
+        const rutError = document.getElementById('rutError');
+        const rutFirmaAdultoError = document.getElementById('rutFirmaAdultoError');
+
+        rutError.textContent = '';
+        rutFirmaAdultoError.textContent = '';
+        mensaje.classList.remove('hidden');
+        mensaje.textContent = '';
+
+        // 1. Validar RUT Jugador (Obligatorio)
+        if (!validarRutChileno(rutInput)) {
+          rutError.textContent = 'El RUT del jugador no es válido. Verifica el formato y dígito verificador.';
+          document.getElementById('rut').focus();
+          return;
+        }
+
+        if (!rutUnicoValido) {
+          rutError.textContent = 'Este RUT ya se encuentra registrado en el club.';
+          document.getElementById('rut').focus();
+          return;
+        }
+
+        // 2. Validar RUT Adulto Responsable si se ingresa
+        if (rutFirmaAdultoInput && !validarRutChileno(rutFirmaAdultoInput)) {
+          rutFirmaAdultoError.textContent = 'El RUT del adulto responsable no es válido. Verifica el formato y dígito verificador.';
+          document.getElementById('rutFirmaAdulto').focus();
+          return;
+        }
+
+        const btn = document.getElementById('btnGuardar');
+        btn.disabled = true;
+        mensaje.style.color = '#333';
+        mensaje.textContent = 'Enviando información...';
+
+        const aceptoReglamentoGuardado = Boolean(document.getElementById('aceptoReglamento')?.checked);
+        const catSeleccionada = document.getElementById('categoria').value;
+        const calc = calcularResumenFinanciero();
+        const opcionApad = document.getElementById('montoVoluntario').value;
+        const fuenteTarifa = (TARIFAS && TARIFAS[catSeleccionada]) || TARIFAS_RESPALDO[catSeleccionada];
+        const mensualidadNormal = fuenteTarifa ? fuenteTarifa.mensualidad : formatoCLP.format(calc.mensualidadBase);
+        const montoValorMensualidad = calc.esAnioCompleto
+          ? formatoCLP.format(calc.totalAnualConDescuento)
+          : mensualidadNormal;
+
+        const datos = {
+          categoria: catSeleccionada,
+          valorMensualidad: montoValorMensualidad,
+          //valorMensualidad: fuenteTarifa ? fuenteTarifa.mensualidad : formatoCLP.format(calc.mensualidadBase),
+          formaPago: calc.opcionPago,
+          modalidadPago: calc.esAnioCompleto ? 'anio_completo' : 'mensual',
+          periodoContable: calc.periodoContable,
+          leyoReglamento: leyoReglamento,
+          aceptoReglamentoGuardado: aceptoReglamentoGuardado,
+          nombre: document.getElementById('nombre').value.trim(),
+          rut: rutInput,
+          fechaNacimiento: document.getElementById('fechaNacimiento').value,
+          email: document.getElementById('email').value.trim(),
+          montoVoluntario: opcionApad,
+          apadrinamientoActivo: calc.tieneApadrinamiento,
+          opcionApadrinamiento: calc.tieneApadrinamiento ? opcionApad : '',
+          montoMensualApadrinamiento: calc.montoMensualApad,
+          plazoApadrinamiento: calc.tieneApadrinamiento ? calc.plazoApad : '',
+          totalApadrinamiento: calc.totalApadrinamiento,
+          nombreApoderado: document.getElementById('nombreApoderado').value.trim(),
+          telefonoEmergencia: document.getElementById('telefonoEmergencia').value.trim(),
+          rutApoderado: rutFirmaAdultoInput,
+          salud: document.getElementById('salud').value.trim(),
+          seguro: document.getElementById('seguro').value.trim(),
+          enfermedad: document.getElementById('enfermedad').value.trim(),
+          alergia: document.getElementById('alergia').value.trim(),
+          medicamentos: document.getElementById('medicamentos').value.trim(),
+          lesion: document.getElementById('lesion').value.trim(),
+          consentimientoDeportivo: document.getElementById('consentimientoDeportivo').checked ? "SÍ" : "NO",
+          consentimientoImagen: document.getElementById('consentimientoImagen').checked ? "SÍ" : "NO",
+          consentimientoComercial: document.getElementById('consentimientoComercial').checked ? "SÍ" : "NO",
+          nombreFirmaAdulto: nombreFirmaAdultoInput,
+          rutFirmaAdulto: rutFirmaAdultoInput,
+          autorizacion: document.getElementById('autorizacion').checked ? "SÍ" : "NO"
+        };
+
+        textoResumenFinal = construirResumenParaDescarga(datos, calc, null);
+
+        if (typeof google !== 'undefined' && google.script && google.script.run) {
+          google.script.run
+            .withSuccessHandler(function(res) {
+              textoResumenFinal = construirResumenParaDescarga(datos, calc, res);
+              document.getElementById('encabezadoForm').classList.add('hidden');
+              document.getElementById('formInscripcion').classList.add('hidden');
+              document.getElementById('mensajeStatus').classList.add('hidden');
+              document.getElementById('pantallaAgradecimiento').classList.remove('hidden');
+              window.scrollTo(0, 0);
+            })
+            .withFailureHandler(function(err) {
+              mensaje.classList.remove('hidden');
+              mensaje.style.color = 'red';
+              mensaje.textContent = 'Error: ' + (err && err.message ? err.message : 'No se pudo completar el registro.');
+              btn.disabled = false;
+            })
+            .registrarInscripcion(datos);
+        } else {
+          document.getElementById('encabezadoForm').classList.add('hidden');
+          document.getElementById('formInscripcion').classList.add('hidden');
+          document.getElementById('mensajeStatus').classList.add('hidden');
+          document.getElementById('pantallaAgradecimiento').classList.remove('hidden');
+          window.scrollTo(0, 0);
+        }
+      });
+    </script>
+  </body>
+</html>
