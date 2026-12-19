@@ -507,7 +507,7 @@
         <div class="header-text">
           <h2>Ficha de Inscripción 2027</h2>
           <p>Old Green Rugby Club</p>
-          <p class="version-tag">Versión 1.6</p>
+          <p class="version-tag">Versión 1.0</p>
         </div>
       </div>
 
@@ -540,7 +540,7 @@
           <h3>Reglamento Interno</h3>
           <p style="font-size: 0.94rem; margin-top: 0;">Puedes descargar el reglamento en PDF para su revisión detallada:</p>
 
-          <a href="https://drive.google.com/file/d/1ZoDHsMFlJtQIc36a30VQf50EWslUuuFX/view?usp=sharing" target="_blank" class="btn-download" id="btnDescargarReglamento">
+          <a href="https://drive.google.com/file/d/1B3-8jfUuopIcy-h6a1MaM_QFANmft74i/view?usp=sharing" target="_blank" class="btn-download" id="btnDescargarReglamento">
             📄 Descargar Reglamento Interno (PDF)
           </a>
 
@@ -550,6 +550,19 @@
             2. Respetar el código de conducta y fair play del club.<br>
             3. Valores Temporada 2027.<br>
             4. Importante: Se sugiere contar con seguro de accidente complementario al día.
+          </div>
+
+          <div class="reglamento-box">
+            <strong>Requisitos Aptos Médicos 2027: (todo licenciado/a desde los 14 años en adelante) :</strong><br>
+            • Hombres hasta 34 años: Consulta + perfil lipídico + glicemia + ECG de reposo.<br>
+            • Hombres desde 35 años: Consulta + perfil lipídico + glicemia + creatinina + test de esfuerzo.<br>
+            • Mujeres hasta 39 años: Consulta + perfil lipídico + glicemia + hemograma + ferritina + ECG de reposo.<br>
+            • Mujeres desde 40 años: Consulta + perfil lipídico + glicemia + hemograma + ferritina + test de esfuerzo.<br> 
+          </div>
+
+          <div class="reglamento-box">
+            <strong>Nota :</strong><br>
+             Entendiendo que la temporada 2027 comienza el 13 de Marzo, la Fecha límite de licenciamiento con su apto médico será el 7 de marzo de 2027 para su revisión. Todos los Aptos Médicos realizados durante Diciembre de 2026 serán válidos para la Temporada 2027.
           </div>
 
           <!-- SECCIÓN: FORMA DE PAGO -->
@@ -573,11 +586,6 @@
           <div class="aviso-arusa">
             <strong>Importante:</strong> La licencia ARUSA se debe cancelar por separado a las mensualidades. Fecha de pago antes del inicio del Torneo.
             <p>Valor licencias por confirmar (Pendiente por ARUSA, fecha aproximada de publicación marzo 2027):</p>
-            <ul>
-              <li><strong>Adultos:</strong> $30.000 + Seguro ARUSA (Obligatorio) $30.000.-</li>
-              <li><strong>Juveniles:</strong> $30.000</li>
-              <li><strong>Infantiles:</strong> $26.000</li>
-            </ul>
           </div>
 
           <div class="form-group">
@@ -794,7 +802,7 @@
 
       <!-- PANTALLA DE AGRADECIMIENTO + DESCARGA DE RESPALDO -->
       <div id="pantallaAgradecimiento" class="hidden agradecimiento-card">
-        <img src="https://drive.google.com/thumbnail?id=1TdayUZVjUsCR_GPSQ8OqRWx-2msjI1wp&sz=w100" alt="Logo Old Green Rugby Club">
+        <img src="https://drive.google.com/thumbnail?id=1jRWmLqCDPaIlcyrbByGwU-ltLQbWDfHb&sz=w100" alt="Logo Old Green Rugby Club">
         <h2>¡Muchas gracias por inscribirte!</h2>
         <p>Tu registro en <strong>Old Green Rugby Club</strong> ha sido procesado exitosamente.</p>
         <button type="button" id="btnDescargarResumenFinal" class="btn-respaldo" onclick="descargarResumenFinal()">
@@ -1171,9 +1179,9 @@
           "",
           "--- 6. ACUERDOS Y CONSENTIMIENTOS REGISTRADOS ---",
           "- Reglamento Interno aceptado: " + (datos.aceptoReglamentoGuardado ? "SÍ" : "NO"),
-          "- [OBLIGATORIO] Gestión Deportiva y Salud: " + datos.consentimientoDeportivo,
-          "- [OPCIONAL] Difusión Institucional e Imagen: " + datos.consentimientoImagen,
-          "- [OPCIONAL] Comunicaciones Comerciales y Auspicios: " + datos.consentimientoComercial,
+          "- Gestión Deportiva y Salud: " + datos.consentimientoDeportivo,
+          "- Difusión Institucional e Imagen: " + datos.consentimientoImagen,
+          "- Comunicaciones Comerciales y Auspicios: " + datos.consentimientoComercial,
           "- Declaración de información fidedigna: " + datos.autorizacion,
           "=========================================================="
         ];
