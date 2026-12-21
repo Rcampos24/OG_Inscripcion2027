@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Redirigiendo...</title>
+    <script>
+      (function () {
+        var l = window.location;
+        var segments = l.pathname.split("/").filter(Boolean);
+        var repoBase = segments.length > 0 ? "/" + segments[0] + "/" : "/";
+        var rest = l.pathname.replace(repoBase, "");
+        var target =
+          l.protocol +
+          "//" +
+          l.host +
+          repoBase +
+          "?p=" +
+          encodeURIComponent(rest + l.search + l.hash);
+        l.replace(target);
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>
