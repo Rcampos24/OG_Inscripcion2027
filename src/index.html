@@ -14,6 +14,18 @@
   </head>
   <body>
     <div id="root"></div>
+    <script>
+  (function () {
+    var params = new URLSearchParams(window.location.search);
+    var p = params.get("p");
+    if (p) {
+      var base = window.location.pathname.endsWith("/")
+        ? window.location.pathname
+        : window.location.pathname + "/";
+      window.history.replaceState(null, "", base + decodeURIComponent(p));
+    }
+  })();
+</script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
