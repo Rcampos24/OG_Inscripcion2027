@@ -1,0 +1,1 @@
+VITE_APPS_SCRIPT_URL=https://script.google.com/macros/s/AKfycbw29PpTlRRX_vB1fw2IhggwayErRrnJ4Ki05kEF_uLd-0nHBJOsf3oypDG_c7rq9j1k/exec
